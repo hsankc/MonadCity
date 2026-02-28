@@ -6,7 +6,7 @@ import FateModal from './components/FateModal';
 import CitizensPanel from './components/CitizensPanel';
 import Leaderboard from './components/Leaderboard';
 
-const API_BASE = "http://localhost:3001/api";
+const API_BASE = "http://172.20.10.6:3001/api";
 
 function App() {
   const [cityState, setCityState] = useState(null);
