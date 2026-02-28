@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONAD-CITY | Fate Engine Simulation</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrixCanvas"></canvas>
+    <div class="scanline-overlay"></div>
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header id="header">
+        <div class="header-left">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <h1 class="logo">MONAD<span class="logo-accent">CITY</span></h1>
+            </div>
+            <div class="header-subtitle">GOD GPT vs PLAYER MAYOR</div>
+        </div>
+        <div class="header-center">
+            <div class="survival-score-box">
+                <div class="ss-label">SURVIVAL SCORE</div>
+                <div class="ss-value" id="survivalScore">100</div>
+                <div class="ss-formula">(Happiness × Treasury) + Security</div>
+            </div>
+            <div class="day-box">
+                <div class="day-label">CURRENT DAY</div>
+                <div class="day-value" id="currentDay">0</div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="header-stat">
+                <span class="stat-label">NETWORK</span>
+                <span class="stat-value status-live"><span class="pulse-dot"></span> MONAD (10k TPS)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════ CONTROL BAR ═══════════ -->
+    <div class="control-bar">
+        <button class="btn btn-primary" id="btnNextDay" onclick="generateFate()">
+            <span class="btn-icon">⚡</span> NEXT DAY (GENERATE FATE)
+        </button>
+        <div class="sim-status" id="simStatus">
+            <span class="sim-dot"></span> WAITING FOR DESTINY
+        </div>
+    </div>
+
+    <!-- ═══════════ MAIN GRID ═══════════ -->
+    <main class="dashboard-grid">
+
+        <!-- ── FATE ENGINE PANEL (GOD) ── -->
+        <section class="panel fate-panel" id="fatePanel">
+            <div class="panel-header" style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), transparent);">
+                <h2><span class="icon">👁️</span> TODAY'S FATE (GOD'S WILL)</h2>
+                <div class="panel-badge" style="color:var(--neon-red); border-color:var(--neon-red)">GPT-4 GENERATED
+                </div>
+            </div>
+            <div class="fate-content" id="fateContent">
+                <div class="tx-empty" id="fateEmpty">
+                    <div class="tx-empty-icon">👁️</div>
+                    <div style="margin-top:20px; font-weight:600; color:var(--neon-purple); letter-spacing: 2px;">THE
+                        GODS ARE SLEEPING...</div>
+                    <div class="tx-empty-sub">Click "NEXT DAY" to awaken the Fate Engine</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── CITY STATS ── -->
+        <section class="panel city-stats" id="cityStatsPanel">
+            <div class="panel-header">
+                <h2><span class="icon">📊</span> MAYOR'S RESOURCES</h2>
+            </div>
+            <div class="stats-grid" style="grid-template-columns: repeat(5, 1fr);">
+                <div class="stat-card" id="statEconomy">
+                    <div class="stat-card-icon">💰</div>
+                    <div class="stat-card-label">TREASURY</div>
+                    <div class="stat-card-value" id="budget">2.5000</div>
+                    <div class="stat-card-unit">MON</div>
+                </div>
+                <div class="stat-card" id="statHappiness">
+                    <div class="stat-card-icon">😊</div>
+                    <div class="stat-card-label">HAPPINESS</div>
+                    <div class="stat-card-value" id="happiness">80</div>
+                    <div class="stat-card-unit">/ 100</div>
+                    <div class="stat-card-bar">
+                        <div class="stat-bar-fill happiness-bar" style="width: 80%"></div>
+                    </div>
+                </div>
+                <div class="stat-card" id="statSecurity">
+                    <div class="stat-card-icon">🛡️</div>
+                    <div class="stat-card-label">SECURITY</div>
+                    <div class="stat-card-value" id="securityLevel">80</div>
+                    <div class="stat-card-unit">/ 100</div>
+                    <div class="stat-card-bar">
+                        <div class="stat-bar-fill security-bar" style="width: 80%"></div>
+                    </div>
+                </div>
+                <!-- New Stats -->
+                <div class="stat-card" id="statHealth">
+                    <div class="stat-card-icon">🏥</div>
+                    <div class="stat-card-label">HEALTH</div>
+                    <div class="stat-card-value" id="healthLevel">80</div>
+                    <div class="stat-card-unit">/ 100</div>
+                    <div class="stat-card-bar">
+                        <div class="stat-bar-fill health-bar" style="width: 80%; background: var(--neon-cyan);"></div>
+                    </div>
+                </div>
+                <div class="stat-card" id="statInfrastructure" style="border-right: none;">
+                    <div class="stat-card-icon">🏗️</div>
+                    <div class="stat-card-label">TECH & INFRA</div>
+                    <div class="stat-card-value" id="infraLevel">80</div>
+                    <div class="stat-card-unit">/ 100</div>
+                    <div class="stat-card-bar">
+                        <div class="stat-bar-fill infra-bar" style="width: 80%; background: var(--neon-purple);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── TRANSACTION FEED (CHAOS NETWORK) ── -->
+        <section class="panel tx-feed-panel" id="txFeedPanel">
+            <div class="panel-header">
+                <h2><span class="icon">📡</span> THE CHAOS NETWORK (LIVE ON-CHAIN)</h2>
+                <div class="panel-badge tx-badge" id="txBadge">0 TX/s</div>
+            </div>
+            <div class="tx-feed" id="txFeed">
+                <div class="tx-empty">
+                    <div class="tx-empty-icon">⛓️</div>
+                    <div>Agent Matrix is Idle</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── AGENT CARDS ── -->
+        <section class="panel agent-panel" id="agentPanel">
+            <div class="agent-grid" id="agentGrid"
+                style="grid-template-columns: repeat(4, 1fr); max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                <!-- Energy -->
+                <div class="agent-card agent-energy" data-agent="energy">
+                    <div class="agent-role-badge energy-badge">ENERGY</div>
+                    <div class="agent-avatar">⚡</div>
+                    <div class="agent-name">The Grid</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <!-- Police -->
+                <div class="agent-card agent-police" data-agent="police">
+                    <div class="agent-role-badge police-badge">POLICE</div>
+                    <div class="agent-avatar">🛡️</div>
+                    <div class="agent-name">The Sentinel</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <!-- Health -->
+                <div class="agent-card agent-health" data-agent="health">
+                    <div class="agent-role-badge health-badge">HEALTH</div>
+                    <div class="agent-avatar">🏥</div>
+                    <div class="agent-name">The Clinic</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <!-- Industry -->
+                <div class="agent-card agent-industry" data-agent="industry">
+                    <div class="agent-role-badge industry-badge">INDUSTRY</div>
+                    <div class="agent-avatar">🏭</div>
+                    <div class="agent-name">The Forge</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <!-- Media -->
+                <div class="agent-card agent-media" data-agent="media">
+                    <div class="agent-role-badge media-badge">MEDIA</div>
+                    <div class="agent-avatar">📡</div>
+                    <div class="agent-name">The Oracle</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <!-- Citizens -->
+                <div class="agent-card agent-citizen" data-agent="citizen1">
+                    <div class="agent-role-badge citizen-badge">CITIZEN</div>
+                    <div class="agent-avatar">👤</div>
+                    <div class="agent-name">Citizen Alpha</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <div class="agent-card agent-citizen" data-agent="citizen2">
+                    <div class="agent-role-badge citizen-badge">CITIZEN</div>
+                    <div class="agent-avatar">👤</div>
+                    <div class="agent-name">Citizen Beta</div>
+                    <div class="agent-pulse"></div>
+                </div>
+                <div class="agent-card agent-citizen" data-agent="citizen3">
+                    <div class="agent-role-badge citizen-badge">CITIZEN</div>
+                    <div class="agent-avatar">👤</div>
+                    <div class="agent-name">Citizen Gamma</div>
+                    <div class="agent-pulse"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════ MAYOR DECISION POP-UP (OVERLAY) ═══════════ -->
+    <div class="decision-overlay" id="decisionModal">
+        <div class="decision-window">
+            <div class="decision-header">
+                <h2>🏛️ MAYOR'S DILEMMA</h2>
+                <div class="pulse-dot"></div>
+            </div>
+            <div class="decision-title" id="dilemmaTitle">CRISIS TITLE HERE</div>
+            <div class="decision-question" id="dilemmaQuestion">Question text here...</div>
+
+            <div class="decision-options">
+                <!-- Option A -->
+                <button class="d-option-card option-a" onclick="submitDecision('A')">
+                    <div class="d-option-title" id="dilemmaTextA">Option A Text</div>
+                    <div class="d-option-effects">
+                        <span class="effect-cost" id="dilemmaCostA">-0.00 MON</span>
+                        <span class="effect-hap" id="dilemmaHapA">+0 😊</span>
+                        <span class="effect-sec" id="dilemmaSecA">+0 🛡️</span>
+                        <span class="effect-health" id="dilemmaHealthA">+0 🏥</span>
+                        <span class="effect-infra" id="dilemmaInfraA">+0 🏗️</span>
+                    </div>
+                </button>
+
+                <!-- Option B -->
+                <button class="d-option-card option-b" onclick="submitDecision('B')">
+                    <div class="d-option-title" id="dilemmaTextB">Option B Text</div>
+                    <div class="d-option-effects">
+                        <span class="effect-cost" id="dilemmaCostB">-0.00 MON</span>
+                        <span class="effect-hap" id="dilemmaHapB">+0 😊</span>
+                        <span class="effect-sec" id="dilemmaSecB">+0 🛡️</span>
+                        <span class="effect-health" id="dilemmaHealthB">+0 🏥</span>
+                        <span class="effect-infra" id="dilemmaInfraB">+0 🏗️</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer>
+        <div class="footer-content">
+            <span>MONAD-CITY V2 | <strong>Fate Engine</strong> + Monad Parallel Execution</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

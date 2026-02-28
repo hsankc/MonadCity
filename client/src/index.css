@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-monad-bg text-monad-cyan font-body overflow-hidden m-0 p-0;
+    /* Matrix-like subtle grid background */
+    background-image:
+      linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-widest uppercase;
+  }
+
+  /* Subtitle text styles like the screenshot */
+  .text-gradient {
+    background: linear-gradient(90deg, #00e5ff, #ff00aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-monad-panel rounded p-4 relative backdrop-blur-md;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 229, 255, 0.02);
+  }
+
+  .btn-neon {
+    @apply text-black py-3 px-8 rounded-full font-heading font-bold tracking-widest uppercase cursor-pointer transition-all duration-300;
+    background-color: #00e5ff;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+  }
+
+  .btn-neon:hover:not(:disabled) {
+    @apply scale-105 text-white;
+    background: linear-gradient(90deg, #00e5ff, #ff00aa);
+    box-shadow: 0 0 30px rgba(255, 0, 170, 0.6);
+  }
+
+  .btn-neon:disabled {
+    @apply opacity-50 cursor-not-allowed text-gray-500;
+    background-color: #1f2937;
+    /* gray-800 */
+    box-shadow: none;
+  }
+
+  .btn-outline-neon {
+    @apply border-2 py-2 px-6 rounded font-heading font-medium tracking-wider cursor-pointer transition-all duration-300 bg-transparent;
+    border-color: #00e5ff;
+    color: #00e5ff;
+  }
+
+  .btn-outline-neon:hover {
+    background-color: rgba(0, 229, 255, 0.1);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+  }
+
+  /* Circular City Map Elements */
+  .city-node {
+    @apply absolute w-14 h-14 rounded-full flex flex-col items-center justify-center border-2 bg-monad-bg transition-all duration-500 z-10;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+  }
+
+  .city-node.active-pulse {
+    @apply scale-125 z-20;
+    animation: flash 0.6s ease-out;
+  }
+
+  .beam-active {
+    background: linear-gradient(90deg, transparent, var(--beam-color) 50%, transparent);
+    background-size: 200% 100%;
+    animation: dash 0.5s linear forwards;
+  }
+}
+
+@keyframes flash {
+  0% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0px transparent);
+  }
+
+  50% {
+    transform: scale(1.3);
+    filter: brightness(1.5) drop-shadow(0 0 25px currentColor);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 0px transparent);
+  }
+}
+
+@keyframes dash {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Base Agent Rings (Aura style) */
+.agent-bg-ENERGY {
+  border-color: var(--color-yellow);
+  color: var(--color-yellow);
+  box-shadow: inset 0 0 10px rgba(255, 220, 0, 0.2);
+}
+
+.agent-bg-POLICE {
+  border-color: var(--color-blue);
+  color: var(--color-blue);
+  box-shadow: inset 0 0 10px rgba(30, 144, 255, 0.2);
+}
+
+.agent-bg-HEALTH {
+  border-color: var(--color-green);
+  color: var(--color-green);
+  box-shadow: inset 0 0 10px rgba(0, 255, 136, 0.2);
+}
+
+.agent-bg-INDUSTRY {
+  border-color: var(--color-magenta);
+  color: var(--color-magenta);
+  box-shadow: inset 0 0 10px rgba(255, 0, 170, 0.2);
+}
+
+.agent-bg-MEDIA {
+  border-color: var(--color-purple);
+  color: var(--color-purple);
+  box-shadow: inset 0 0 10px rgba(157, 0, 255, 0.2);
+}
+
+.agent-bg-CITIZEN {
+  border-color: var(--color-cyan);
+  color: var(--color-cyan);
+  box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+/* Hide scrollbars for cleaner UI */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
