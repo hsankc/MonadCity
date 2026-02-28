@@ -1,78 +1,78 @@
-# MonadCity: The Last Entropy Shield
+# MonadCity: Son Entropi Kalkanı
 
 <br/>
 <div align="center">
 <img src="https://monad.xyz/favicon.ico" alt="MonadCity" width="100"/>
-<h3>"Antigravity is trembling. The Grid is struggling. The Choice is yours."</h3>
+<h3>"Antigravity titriyor. Ağ zorlanıyor. Seçim senin."</h3>
 </div>
 <br/>
 
-**MonadCity** is a real-time, narrative-driven cyberpunk society simulator built on the conceptual framework of the **Monad Network**. It combines AI-driven storytelling (via OpenAI GPT) with an aesthetic, interactive React frontend to simulate the survival of a digital metropolis in the year 2099.
+**MonadCity**, **Monad Ağı**'nın kavramsal çerçevesi üzerine inşa edilmiş, gerçek zamanlı, hikaye odaklı, siberpunk bir toplum simülasyonudur. Yapay zeka destekli hikaye anlatımını (OpenAI GPT aracılığıyla) estetik, etkileşimli bir React arayüzü ile birleştirerek 2099 yılındaki dijital bir metropolün hayatta kalma mücadelesini simüle eder.
 
-Players take on the role of **The Architect (Mimar)**, managing the city's resources, balancing core societal pillars, and making critical decisions against the relentless cosmic force known as "Büyük Entropi" (The Great Entropy).
-
----
-
-## 📖 The Lore (Arka Plan Hikayesi)
-
-**Year 2099.** The physical world has collapsed due to a cosmic decay known as **"The Great Entropy"**. To survive, humanity uploaded its collective consciousness into a colossal supercomputer named **Antigravity**. 
-
-In this digital sanctuary, time flows thousands of times faster. 
-
-The only thing protecting the city from being swallowed by chaos is the **Monad Network**, capable of executing tens of thousands of parallel transactions per second. A millisecond of lag means total annihilation. The Entropy (*represented by the Fate Engine / GPT*) constantly attacks the city with natural disasters, digital viruses, citizen revolts, and economic collapses.
-
-You are not just a player; you are **The Architect**. Every decision you sign with your wallet bends this digital reality. Your currency is **BLITZ (Power)**—use it wisely to maintain the network, keep the digital remnants (citizens) sane, and prevent the system from crashing.
+Oyuncular şehrin kaynaklarını yöneten, temel toplumsal direkleri dengeleyen ve "Büyük Entropi" adlı acımasız kozmik güce karşı kritik kararlar alan **Mimar (The Architect)** rolünü üstlenirler.
 
 ---
 
-## 🌟 Key Features
+## 📖 Hikayenin Arka Planı (The Lore)
 
-### 1. The Power Economy (Blitz System)
-Gone is the standard "budget." You start with 5000 **BLITZ** after paying a 5 MON network connection fee. Every decision you make costs BLITZ. Moreover, you generate passive BLITZ daily based on your **Infrastructure** efficiency and **Citizen Happiness (Milli İrade)**. 
-*Watch the Live Action Feed:* You can even earn surprise BLITZ from taxes, licensing fees, and anonymous citizen donations!
+**Yıl 2099.** Fiziksel dünya, **"Büyük Entropi"** adı verilen kozmik bir bozulma nedeniyle çöktü. İnsanlık hayatta kalmak için ortak bilincini **Antigravity** adındaki devasa bir süper bilgisayara yükledi. 
 
-### 2. AI-Driven Fate Engine
-Every "Day" in the Antigravity simulation triggers an AI-generated event using **GPT-4o-mini**. These events are deeply tied to the dystopian lore. You are presented with 3 distinct strategic choices (Alfa, Beta, Gama). There is no "perfect" choice—every decision has trade-offs affecting your Power, Happiness, Security, Health, and Infrastructure.
+Bu dijital sığınakta zaman normalden binlerce kat daha hızlı akıyor.
 
-### 3. Live 100-Citizen Simulation
-The city is populated by 100 uniquely generated "Digital Remnants" (Citizens), complete with names, jobs, and sectors.
-* **Mood Sync:** The overall city happiness is directly tied to the individual happiness of these 100 citizens.
-* **Interactive Map:** Click on the glowing `VATANDAŞLAR` node on the radar to open the Citizens Panel and inspect the status of your population in real-time.
+Şehri kaosa sürüklenmekten koruyan tek şey, saniyede on binlerce paralel işlemi yürütebilen **Monad Ağı**. Milisaniyelik bir gecikme bile tam bir yok oluş anlamına geliyor. Entropi (*Kader Motoru / GPT ile temsil edilir*), doğal afetler, dijital virüsler, vatandaş isyanları ve ekonomik çökmelerle şehre sürekli saldırıyor.
 
-### 4. Dynamic Action Feed (Canlı İşlemler)
-A real-time transaction feed displays simulated interactions between digital agents (e.g., The Sentinel, The Oracle, The Forge) and the citizens. The feed is highly diversified, featuring custom events, tax collections, network upgrades, and spontaneous power generation.
-
-### 5. Infinite Scaling Leaderboard
-Compete against AI-generated "Fake Players" (and yourself) on the global rank list based on your current BLITZ power.
+Sen sadece bir oyuncu değilsin; sen **Mimar**'sın. Cüzdanınla imzaladığın her karar bu dijital gerçekliği büküyor. Para birimin **BLITZ (Güç)**—Ağı ayakta tutmak, dijital kalıntıların (vatandaşların) akıl sağlığını korumak ve sistemin çökmesini engellemek için onu akıllıca kullan.
 
 ---
 
-## 🛠️ Tech Stack
+## 🌟 Temel Özellikler
+
+### 1. Güç Ekonomisi (Blitz Sistemi)
+Eski "bütçe" sistemi artık yok. Ağa bağlanmak için 5 MON ücret ödedikten sonra 5000 **BLITZ** ile başlıyorsun. Verdiğin her kararın bir BLITZ bedeli var. Dahası, her gün **Altyapı** verimliliğine ve **Milli İradeye (Vatandaş Mutluluğu)** bağlı olarak pasif BLITZ üretirsin.
+*Canlı Akışı İzle:* Mimar olarak canlı işlemler menüsünden vergilerden, lisans ücretlerinden ve anonim vatandaş bağışlarından sürpriz BLITZ kazanabilirsin!
+
+### 2. Yapay Zeka Destekli Kader Motoru
+Antigravity simülasyonundaki her "Gün", **GPT-4o-mini** kullanılarak yapay zeka tarafından oluşturulan bir olayı tetikler. Bu olaylar distopik hikayeyle derinden bağlantılıdır. Sana 3 farklı stratejik seçenek (Alfa, Beta, Gama) sunulur. "Kusursuz" bir seçenek yoktur—her kararın Gücünü, Mutluluğunu, Güvenliğini, Sağlığını ve Altyapını etkileyen bedelleri vardır.
+
+### 3. Canlı 100 Vatandaş Simülasyonu
+Şehir, isimleri, meslekleri ve sektörleri olan özenle oluşturulmuş 100 "Dijital Kalıntı" (Vatandaş) ile doludur.
+* **Duygu Senkronizasyonu:** Şehrin genel mutluluğu, bu 100 vatandaşın bireysel mutluluğuna doğrudan bağlıdır.
+* **İnteraktif Harita:** Nüfusunun durumunu gerçek zamanlı incelemek ve Vatandaşlar Panelini açmak için radardaki parlayan `VATANDAŞLAR` düğümüne tıkla.
+
+### 4. Dinamik Canlı İşlemler (Action Feed)
+Gerçek zamanlı işlem akışı, dijital ajanlar (örn. The Sentinel, The Oracle, The Forge) ile vatandaşlar arasındaki simüle edilmiş etkileşimleri gösterir. Bu canlı akış oldukça çeşitlidir ve özel olaylar, vergi kesintileri, ağ güncellemeleri ve Mimar ile vatandaşlar arasındaki ticaret işlemleri gibi sürpriz ticaretleri barındırır.
+
+### 5. Sonsuz Liderlik Tablosu
+Sahip olduğun anlık BLITZ gücüne göre yapay zeka tarafından üretilmiş sahte oyuncularla (ve kendinle) küresel sıralamada yarış.
+
+---
+
+## 🛠️ Teknoloji Yığını
 
 * **Frontend:** React, Vite, Tailwind CSS
 * **Backend:** Node.js, Express, JavaScript
-* **AI Engine:** OpenAI API (GPT-4o-mini)
-* **Real-time:** Server-Sent Events (SSE) for live UI updates to the Action Feed and Radar Map
+* **AI Motoru:** OpenAI API (GPT-4o-mini)
+* **Gerçek Zamanlı Veri:** Canlı arayüz (İşlemler ve Radar) güncellemeleri için Server-Sent Events (SSE)
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 Kurulum ve Çalıştırma
 
-1. **Clone the repository:**
+1. **Repoyu Klonla:**
    ```bash
    git clone https://github.com/hsankc/MonadCity.git
    cd MonadCity
    ```
 
-2. **Backend Setup (.env):**
-   Create a `.env` file in the root directory and add your OpenAI Key:
+2. **Backend Kurulumu (.env):**
+   Ana dizinde bir `.env` dosyası oluştur ve OpenAI Anahtarını ekle:
    ```env
-   OPENAI_API_KEY=your_openai_api_key_here
+   OPENAI_API_KEY=senin_openai_api_anahtarin
    PORT=3001
    ```
 
-3. **Install Dependencies:**
-   Open two terminals, one for the backend and one for the frontend.
+3. **Bağımlılıkları Kur:**
+   Biri backend, diğeri frontend için olmak üzere iki terminal aç.
    ```bash
    # Terminal 1 (Backend)
    npm install
@@ -82,26 +82,26 @@ Compete against AI-generated "Fake Players" (and yourself) on the global rank li
    npm install
    ```
 
-4. **Run the Application:**
+4. **Uygulamayı Çalıştır:**
    ```bash
-   # Terminal 1 (Run Backend)
+   # Terminal 1 (Backend'i Çalıştır)
    node backend/server.js
    
-   # Terminal 2 (Run Frontend)
+   # Terminal 2 (Frontend'i Çalıştır)
    cd client
-   npm run build # (Optional: Build client)
-   npm run dev   # Runs on http://localhost:5173
+   npm run build # (Opsiyonel: Client'ı derlemek istersen)
+   npm run dev   # http://localhost:5173 adresinde çalışır
    ```
-   *Alternatively, access the dashboard directly via the backend server at `http://localhost:3001`.*
+   *Alternatif olarak, doğrudan backend sunucusu üzerinden kontrol paneline `http://localhost:3001` adresinden erişebilirsin.*
 
 ---
 
-## 🎮 How to Play
-1. Click **"Cüzdan Bağla"** to simulate a Web3 connection.
-2. Click **"5 MON ÖDE VE SİMÜLASYONU BAŞLAT"** to initialize the Antigravity engine.
-3. Observe your stats. Click **"SONRAKİ KADERE GEÇ"** to prompt the Fate Engine.
-4. Read the incoming Entropy wave and make a decision across 3 cards. Pay the BLITZ cost.
-5. Survive as long as possible. If any core stat (Happiness, Security, Health, Infra) or Power hits 0, the System Crashes!
+## 🎮 Nasıl Oynanır
+1. Web3 bağlantısını simüle etmek için **"Cüzdan Bağla"**ya tıkla.
+2. Antigravity motorunu başlatmak için **"5 MON ÖDE VE SİMÜLASYONU BAŞLAT"** butonuna tıkla.
+3. İstatistiklerini gözlemle. Kader Motorunu tetiklemek için **"SONRAKİ KADERE GEÇ"** butonuna bas.
+4. Gelen Entropi dalgasını oku ve 3 kart arasından bir karar ver. İlgili BLITZ bedelini öde.
+5. Olabildiğince uzun süre hayatta kal. Herhangi bir temel istatistik (Mutluluk, Güvenlik, Sağlık, Altyapı) veya Gücün (Blitz) 0'a ulaşırsa Sistem Çöker!
 
 ---
-*Built with ❤️ for the Monad Ecosystem.*
+*Monad Ekosistemi için ❤️ ile geliştirildi.*

@@ -1,0 +1,22 @@
+# Dependency directories
+node_modules/
+backend/node_modules/
+client/node_modules/
+
+# Build and logs
+client/dist/
+.env
+.npm
+Logs/
+logs/
+
+# Optional npm cache directory
+.npm/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
